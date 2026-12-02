@@ -134,6 +134,9 @@ module ActiveEncode
         pid = get_pid(id)
         encode.input.id = pid if pid.present?
 
+        encode.output = build_outputs encode
+        encode.output += build_supplemental_outputs encode
+
         encode.current_operations = []
         encode.created_at, encode.updated_at = get_times encode.id
         encode.errors = read_errors(id)
@@ -148,12 +151,17 @@ module ActiveEncode
         elsif cancelled? encode.id
           encode.state = :cancelled
         elsif encode.percent_complete < (completeness_threshold || 100)
-          encode.errors.prepend("Encoding has completed but the output duration is shorter than the input")
-          encode.state = :failed
+          # In some cases the ffmpeg progress file reports a far shorter out_time_ms than has actually been processed.
+          # The progress file reports progress=end but percent_complete is very low.  In this case we need to check the
+          # computed duration of the outputs and compare them to the input duration (factoring in the completeness threshold.
+          if encode.output.blank? || any_outputs_shorter?(encode)
+            encode.errors.prepend("Encoding has completed but the output duration is shorter than the input")
+            encode.state = :failed
+          else
+            encode.percent_complete = 100
+            encode.state = :completed
+          end
         end
-
-        encode.output = build_outputs encode if encode.completed?
-        encode.output += build_supplemental_outputs encode if encode.completed?
 
         encode
       end
@@ -348,6 +356,10 @@ module ActiveEncode
         return nil unless data.present? && key.present?
         ri = data.rindex(key) + key.length
         data[ri..data.index("\n", ri) - 1]
+      end
+
+      def any_outputs_shorter?(encode)
+        encode.output.select {|output| output.duration.present? }.any? { |output| (output.duration / encode.input.duration * 100) < (completeness_threshold || 100) }
       end
 
       def get_tech_metadata(file_path)
