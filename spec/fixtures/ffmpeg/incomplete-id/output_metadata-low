@@ -14,7 +14,7 @@
 <Format_Profile>Base Media</Format_Profile>
 <CodecID>isom</CodecID>
 <FileSize>125403</FileSize>
-<Duration>6.336</Duration>
+<Duration>6.000</Duration>
 <OverallBitRate>158337</OverallBitRate>
 <FrameRate>24.000</FrameRate>
 <FrameCount>150</FrameCount>
@@ -36,7 +36,7 @@
 <Format_Settings_CABAC>Yes</Format_Settings_CABAC>
 <Format_Settings_RefFrames>4</Format_Settings_RefFrames>
 <CodecID>avc1</CodecID>
-<Duration>6.250</Duration>
+<Duration>6.000</Duration>
 <BitRate>79302</BitRate>
 <Width>200</Width>
 <Height>110</Height>
@@ -68,7 +68,7 @@
 <Format_Profile>LC</Format_Profile>
 <Format_Settings_SBR>No (Explicit)</Format_Settings_SBR>
 <CodecID>mp4a-40-2</CodecID>
-<Duration>6.336</Duration>
+<Duration>6.000</Duration>
 <BitRate_Mode>CBR</BitRate_Mode>
 <BitRate>72000</BitRate>
 <Channels>2</Channels>
