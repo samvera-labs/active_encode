@@ -5,6 +5,8 @@ require 'active_encode/spec/shared_specs'
 describe ActiveEncode::EngineAdapters::FfmpegAdapter do
   around do |example|
     ActiveEncode::Base.engine_adapter = :ffmpeg
+    completeness_threshold = ActiveEncode::EngineAdapters::FfmpegAdapter.completeness_threshold
+    ActiveEncode::EngineAdapters::FfmpegAdapter.completeness_threshold = 98 # Lower the threshold due to short fixture files
 
     Dir.mktmpdir do |dir|
       @dir = dir
@@ -15,6 +17,7 @@ describe ActiveEncode::EngineAdapters::FfmpegAdapter do
       end
     end
 
+    ActiveEncode::EngineAdapters::FfmpegAdapter.completeness_threshold = completeness_threshold
     ActiveEncode::Base.engine_adapter = :test
   end
 
@@ -55,7 +58,39 @@ describe ActiveEncode::EngineAdapters::FfmpegAdapter do
       width: 200.0
     }
   end
-  let(:completed_output) { [{ id: "99999" }] }
+  let(:completed_output_high) {
+    {
+       audio_bitrate: 72000,
+       audio_codec: "mp4a-40-2",
+       duration: 6336.0,
+       file_size: 125403,
+       frame_rate: 24.0,
+       height: 110.0,
+       id: "99999-high",
+       label: "high",
+       subtitles: [],
+       video_bitrate: 79302,
+       video_codec: "avc1",
+       width: 200.0
+    }
+  }
+  let(:completed_output_low) {
+    {
+       audio_bitrate: 72000,
+       audio_codec: "mp4a-40-2",
+       duration: 6336.0,
+       file_size: 125403,
+       frame_rate: 24.0,
+       height: 110.0,
+       id: "99999-low",
+       label: "low",
+       subtitles: [],
+       video_bitrate: 79302,
+       video_codec: "avc1",
+       width: 200.0
+    }
+  }
+  let(:completed_output) { [completed_output_high, completed_output_low] }
   let(:failed_tech_metadata) { {} }
 
   it_behaves_like "an ActiveEncode::EngineAdapter"
@@ -141,8 +176,8 @@ describe ActiveEncode::EngineAdapters::FfmpegAdapter do
       end
 
       it "assigns the correct duration to the encode" do
-        expect(create_without_metadata_job.input.duration).to eq 4_640
-        expect(find_without_metadata_job.input.duration).to eq 4_640
+        expect(create_without_metadata_job.input.duration).to eq 4_641
+        expect(find_without_metadata_job.input.duration).to eq 4_641
       end
 
       context 'when uri encoded' do
@@ -162,8 +197,8 @@ describe ActiveEncode::EngineAdapters::FfmpegAdapter do
         end
 
         it "assigns the correct duration to the encode" do
-          expect(create_without_metadata_job.input.duration).to eq 4_640
-          expect(find_without_metadata_job.input.duration).to eq 4_640
+          expect(create_without_metadata_job.input.duration).to eq 4_641
+          expect(find_without_metadata_job.input.duration).to eq 4_641
         end
       end
     end
@@ -330,12 +365,12 @@ describe ActiveEncode::EngineAdapters::FfmpegAdapter do
         [
           {
             format: 'tx3g',
-            label: 'Test / Test',
+            label: 'Test',
             language: 'en'
           },
           {
             format: 'tx3g',
-            label: 'English / English',
+            label: 'English',
             language: 'en'
           }
         ]

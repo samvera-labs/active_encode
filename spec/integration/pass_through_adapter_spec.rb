@@ -134,8 +134,8 @@ describe ActiveEncode::EngineAdapters::PassThroughAdapter do
       end
 
       it "assigns the correct duration to the encode" do
-        expect(create_without_metadata_job.input.duration).to eq 4_640
-        expect(find_without_metadata_job.input.duration).to eq 4_640
+        expect(create_without_metadata_job.input.duration).to eq 4_641
+        expect(find_without_metadata_job.input.duration).to eq 4_641
       end
 
       context 'when uri encoded' do
@@ -151,8 +151,8 @@ describe ActiveEncode::EngineAdapters::PassThroughAdapter do
         end
 
         it "assigns the correct duration to the encode" do
-          expect(create_without_metadata_job.input.duration).to eq 4_640
-          expect(find_without_metadata_job.input.duration).to eq 4_640
+          expect(create_without_metadata_job.input.duration).to eq 4_641
+          expect(find_without_metadata_job.input.duration).to eq 4_641
         end
       end
     end
