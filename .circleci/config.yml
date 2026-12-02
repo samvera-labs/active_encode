@@ -13,7 +13,7 @@ jobs:
         default: 2.4.5
       ffmpeg_version:
         type: string
-        default: 4.1.4
+        default: 6.0.1
     executor:
       name: 'samvera/ruby'
       ruby_version: << parameters.ruby_version >>
