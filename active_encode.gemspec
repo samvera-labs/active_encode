@@ -33,7 +33,6 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "benchmark" # Needed for bixby/rubocop with ruby 4+
   spec.add_development_dependency "bixby", '~> 5.0', '>= 5.0.2'
   spec.add_development_dependency "bundler"
-  spec.add_development_dependency "coveralls"
   spec.add_development_dependency "database_cleaner"
   spec.add_development_dependency "engine_cart", "~> 2.2"
   spec.add_development_dependency "rake"
