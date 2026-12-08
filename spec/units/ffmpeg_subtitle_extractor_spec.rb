@@ -19,7 +19,7 @@ describe ActiveEncode::Extractors::FfmpegSubtitleExtractor do
 
       it 'returns an array containing the ffmpeg command' do
         expect(subject).to be_an(Array)
-        expect(subject).to include('ffmpeg')
+        expect(subject).to include(ActiveEncode.ffmpeg_path)
       end
     end
 
