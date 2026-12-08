@@ -14,8 +14,8 @@ module ActiveEncode
   module EngineAdapters
     class PassThroughAdapter
       WORK_DIR = ENV["ENCODE_WORK_DIR"] || "encodes" # Should read from config
-      MEDIAINFO_PATH = ENV["MEDIAINFO_PATH"] || "mediainfo"
-      FFMPEG_PATH = ENV["FFMPEG_PATH"] || "ffmpeg"
+      MEDIAINFO_PATH = ActiveEncode.mediainfo_path
+      FFMPEG_PATH = ActiveEncode.ffmpeg_path
 
       def create(original_input_url, options = {})
         input_url = sanitize_input_url(original_input_url)
