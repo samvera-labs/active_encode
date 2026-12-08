@@ -4,6 +4,7 @@ Bundler/DuplicatedGem:
 Metrics/AbcSize:
   Exclude:
     - 'lib/active_encode/engine_adapters/*'
+    - 'lib/active_encode/extractors/*'
 
 Metrics/BlockLength:
   Exclude:
@@ -18,6 +19,7 @@ Metrics/BlockNesting:
 Metrics/ClassLength:
   Exclude:
     - 'lib/active_encode/engine_adapters/*'
+    - 'lib/active_encode/extractors/*'
 
 Metrics/ModuleLength:
   Exclude:
@@ -39,7 +41,7 @@ Metrics/MethodLength:
     - 'lib/active_encode/engine_adapters/*'
     - 'lib/active_encode/engine_adapters/ffmpeg_adapter/*'
     - 'lib/file_locator.rb'
-    - 'lib/active_encode/ffmpeg_subtitle_extractor.rb'
+    - 'lib/active_encode/extractors/ffmpeg_subtitle_extractor.rb'
 
 Metrics/PerceivedComplexity:
   Exclude:

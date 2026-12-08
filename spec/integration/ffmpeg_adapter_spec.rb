@@ -20,7 +20,7 @@ describe ActiveEncode::EngineAdapters::FfmpegAdapter do
 
   before do
     stub_const("ActiveEncode::EngineAdapters::FfmpegAdapter::WORK_DIR", @dir)
-    stub_const("ActiveEncode::FfmpegSubtitleExtractor::WORK_DIR", @dir)
+    stub_const("ActiveEncode::Extractors::FfmpegSubtitleExtractor::WORK_DIR", @dir)
   end
 
   let!(:work_dir) { @dir }

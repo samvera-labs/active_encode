@@ -2,6 +2,7 @@
 require 'active_encode/core'
 require 'active_encode/engine_adapter'
 require 'active_encode/errors'
+require 'active_encode/extractor'
 require 'active_encode/status'
 require 'active_encode/technical_metadata'
 require 'active_encode/input'
@@ -16,6 +17,7 @@ module ActiveEncode # :nodoc:
     include Core
     include Status
     include EngineAdapter
+    include Extractor
     include Callbacks
     include GlobalID
   end

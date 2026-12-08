@@ -12,8 +12,8 @@ module ActiveEncode
       extend ActiveEncode::EngineAdapters::FfmpegAdapter::Cleaner
 
       WORK_DIR = ENV["ENCODE_WORK_DIR"] || "encodes" # Should read from config
-      MEDIAINFO_PATH = ENV["MEDIAINFO_PATH"] || "mediainfo"
-      FFMPEG_PATH = ENV["FFMPEG_PATH"] || "ffmpeg"
+      MEDIAINFO_PATH = ActiveEncode.mediainfo_path
+      FFMPEG_PATH = ActiveEncode.ffmpeg_path
 
       class_attribute :completeness_threshold
 
@@ -283,7 +283,8 @@ module ActiveEncode
         end.join(" ")
 
         supplemental_file_opt = if opts[:extract_subtitles] && subtitle_count.present?
-                                  ActiveEncode.caption_extraction_options(sanitized_filename, subtitle_count, id).join(' ')
+                                  outfile = "supplemental_files/#{sanitized_filename}-caption"
+                                  ActiveEncode::Extractors::FfmpegSubtitleExtractor.extract_ffmpeg_options(sanitized_filename, outfile, subtitle_count, id).join(' ')
                                 end
 
         header_opt = Array(opts[:headers]).map do |k, v|
